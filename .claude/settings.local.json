@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip3 install *)",
+      "Bash(python3 scripts/run_pipeline.py)",
+      "Bash(python3 -c \"import sys; print\\(sys.executable, sys.version\\)\")",
+      "Bash(pip3 list *)",
+      "Bash(pip3 show *)",
+      "Bash(PYTHONPATH=/Users/simbageng/Library/Python/3.9/lib/python/site-packages cd '/Users/simbageng/Customer Intelligence Platform')",
+      "Bash(python3 -c \"import sys; sys.path.insert\\(0,'/Users/simbageng/Library/Python/3.9/lib/python/site-packages'\\); import sklearn; print\\('sklearn ok'\\)\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(python3 -c \"import pandas; import sklearn; print\\('OK'\\)\")",
+      "Bash(\"/Users/simbageng/Customer Intelligence Platform/venv/bin/python\" -c \"import pandas; import sklearn; print\\('OK'\\)\")",
+      "Bash(\"/Users/simbageng/Customer Intelligence Platform/venv/bin/pip\" list)",
+      "Bash(venv/bin/python -c ' *)",
+      "Bash(timeout 15 venv/bin/python -m streamlit run app.py --server.headless true --server.port 8502)",
+      "Bash(venv/bin/python -W error -c ' *)",
+      "Bash(venv/bin/python -W error::DeprecationWarning -c ' *)",
+      "Bash(venv/bin/python -c \"import ast, sys; ast.parse\\(open\\('app.py'\\).read\\(\\)\\); print\\('app.py syntax OK'\\)\")",
+      "Bash(rm -f models/churn_model.pkl)",
+      "Bash(venv/bin/python -c \"import ast; ast.parse\\(open\\('app.py'\\).read\\(\\)\\); print\\('app.py syntax OK'\\)\")",
+      "Bash(venv/bin/python scripts/generate_predictions.py)",
+      "Bash(venv/bin/python scripts/generate_predictions.py --force)",
+      "Bash(python3 -c ' *)",
+      "Bash(xargs kill -9)"
+    ]
+  }
+}

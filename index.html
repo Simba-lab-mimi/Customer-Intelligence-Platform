@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Intelligence Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">CIP</span>
+        </div>
+        <span class="logo-label">Customer Intelligence</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <a class="nav-item active" data-page="dashboard" href="#">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" data-page="upload" href="#">
+          <span class="nav-icon">⇪</span>
+          <span>Upload Data</span>
+        </a>
+
+        <div class="nav-section-label">Intelligence</div>
+        <a class="nav-item" data-page="quality" href="#">
+          <span class="nav-icon">◎</span>
+          <span>Data Quality</span>
+        </a>
+        <a class="nav-item" data-page="segmentation" href="#">
+          <span class="nav-icon">◉</span>
+          <span>Segmentation</span>
+        </a>
+        <a class="nav-item" data-page="clustering" href="#">
+          <span class="nav-icon">⬡</span>
+          <span>K-Means Clustering</span>
+        </a>
+        <a class="nav-item" data-page="clv" href="#">
+          <span class="nav-icon">◈</span>
+          <span>Customer Lifetime Value</span>
+        </a>
+        <a class="nav-item" data-page="churn" href="#">
+          <span class="nav-icon">⚡</span>
+          <span>Churn Prediction</span>
+        </a>
+        <a class="nav-item" data-page="marketing" href="#">
+          <span class="nav-icon">◎</span>
+          <span>Marketing Engine</span>
+        </a>
+        <a class="nav-item" data-page="analytics" href="#">
+          <span class="nav-icon">▲</span>
+          <span>Analytics</span>
+        </a>
+        <a class="nav-item" data-page="reports" href="#">
+          <span class="nav-icon">▤</span>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="data-status">
+          <span class="status-dot" id="dataStatusDot"></span>
+          <span id="dataStatusText">No data loaded</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+          <div class="breadcrumb">
+            <span id="breadcrumbPage">Dashboard</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-chip" id="recordChip" style="display:none;">
+            <span class="chip-dot"></span>
+            <span id="recordCount">0 records</span>
+          </div>
+          <div class="user-avatar">SB</div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content">
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Dashboard Page                                         -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page" id="page-dashboard">
+          <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Customer intelligence overview</p>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-blue">👥</div>
+              <div class="kpi-body">
+                <div class="kpi-label">Total Customers</div>
+                <div class="kpi-value" id="kpiTotalCustomers">—</div>
+                <div class="kpi-delta positive" id="kpiCustomersDelta"></div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-green">💰</div>
+              <div class="kpi-body">
+                <div class="kpi-label">Total Revenue</div>
+                <div class="kpi-value" id="kpiTotalRevenue">—</div>
+                <div class="kpi-delta positive" id="kpiRevenueDelta"></div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-purple">📊</div>
+              <div class="kpi-body">
+                <div class="kpi-label">Avg Order Value</div>
+                <div class="kpi-value" id="kpiAvgOrder">—</div>
+                <div class="kpi-delta positive" id="kpiAvgOrderDelta"></div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon kpi-orange">⚡</div>
+              <div class="kpi-body">
+                <div class="kpi-label">Active Customers</div>
+                <div class="kpi-value" id="kpiActiveCustomers">—</div>
+                <div class="kpi-delta positive" id="kpiActiveDelta"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <div class="chart-card wide">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">Monthly Revenue Trend</div>
+                  <div class="chart-subtitle">Last 12 months</div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">Customer Segments</div>
+                  <div class="chart-subtitle">Distribution</div>
+                </div>
+              </div>
+              <div class="chart-container chart-sm">
+                <canvas id="segmentDoughnutChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">Top Products</div>
+                  <div class="chart-subtitle">By revenue</div>
+                </div>
+              </div>
+              <div class="chart-container chart-sm">
+                <canvas id="topProductsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Segment KPI Strip -->
+          <div class="section-label" style="margin-top:1.75rem;">Segment Snapshot</div>
+          <div class="seg-kpi-grid" id="segKpiGrid"></div>
+
+          <!-- Top 10 Customers Table -->
+          <div class="table-card" style="margin-top:1.5rem;">
+            <div class="table-card-header">
+              <div>
+                <div class="chart-title">Top 10 Customers</div>
+                <div class="chart-subtitle">Ranked by total revenue</div>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead id="top10Head"></thead>
+                <tbody id="top10Body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Data Quality Center Page                               -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-quality">
+          <div class="page-header">
+            <h1 class="page-title">Data Quality Center</h1>
+            <p class="page-subtitle">Validate, inspect, and clean data before running analytics</p>
+          </div>
+
+          <!-- Empty state -->
+          <div class="quality-empty" id="qualityEmpty">
+            <div class="quality-empty-icon">📋</div>
+            <div class="quality-empty-title">No Data to Validate</div>
+            <div class="quality-empty-desc">Upload a CSV file or load sample data to automatically run the data quality check.</div>
+            <button class="btn-primary" onclick="App.loadMockData()">Load Sample Data</button>
+          </div>
+
+          <!-- Quality content (shown once data is loaded) -->
+          <div id="qualityContent" class="hidden">
+
+            <!-- Score Banner -->
+            <div class="quality-banner" id="qualityBanner">
+              <div class="quality-ring-wrap">
+                <svg class="quality-ring" viewBox="0 0 120 120">
+                  <circle class="quality-ring-track" cx="60" cy="60" r="50"/>
+                  <circle class="quality-ring-fill" id="qualityRingFill" cx="60" cy="60" r="50"
+                    transform="rotate(-90 60 60)"
+                    stroke-dasharray="314.159"
+                    stroke-dashoffset="314.159"/>
+                </svg>
+                <div class="quality-ring-label">
+                  <span class="quality-score-num" id="qualityScoreNum">—</span>
+                  <span class="quality-score-denom">/100</span>
+                </div>
+              </div>
+              <div class="quality-banner-info">
+                <div class="quality-banner-title">Data Quality Score</div>
+                <div class="quality-banner-grade" id="qualityBannerGrade">—</div>
+                <div class="quality-banner-detail" id="qualityBannerDetail">—</div>
+              </div>
+              <div class="quality-banner-actions">
+                <button class="btn-primary" id="cleanDataBtn" onclick="App.cleanData()">
+                  ⚡ Clean Data
+                </button>
+                <button class="btn-secondary" id="analyzeCleanBtn"
+                  onclick="App.analyzeCleanedData()" style="display:none;">
+                  → Analyze Cleaned Data
+                </button>
+              </div>
+            </div>
+
+            <!-- Post-clean summary card -->
+            <div class="quality-clean-card hidden" id="cleanSummaryCard">
+              <div class="clean-card-header">
+                <span class="clean-badge">✓ Clean Complete</span>
+                <span class="clean-card-title" id="cleanSummaryTitle">—</span>
+              </div>
+              <div class="clean-card-body" id="cleanSummaryBody"></div>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="kpi-grid" style="margin-top:1.5rem;">
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-blue">📋</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Total Rows</div>
+                  <div class="kpi-value" id="qkpiTotal">—</div>
+                  <div class="kpi-delta" id="qkpiTotalSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-green">✓</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Valid Rows</div>
+                  <div class="kpi-value" id="qkpiValid">—</div>
+                  <div class="kpi-delta positive" id="qkpiValidSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-orange">⚠</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Rows with Issues</div>
+                  <div class="kpi-value" id="qkpiInvalid">—</div>
+                  <div class="kpi-delta" id="qkpiInvalidSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-purple">!</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Total Issues Found</div>
+                  <div class="kpi-value" id="qkpiIssues">—</div>
+                  <div class="kpi-delta" id="qkpiIssuesSub"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Issue Summary Cards -->
+            <div class="section-label" style="margin-top:1.75rem;">Issue Summary</div>
+            <div class="quality-issue-grid" id="qualityIssueGrid"></div>
+
+            <!-- Quality Insights -->
+            <div class="section-label" style="margin-top:1.75rem;">Quality Insights</div>
+            <div class="quality-insights-list" id="qualityInsightsList"></div>
+
+            <!-- Error Detail Table -->
+            <div class="table-card" style="margin-top:1.75rem;">
+              <div class="table-card-header">
+                <div>
+                  <div class="chart-title">Issue Details</div>
+                  <div class="chart-subtitle" id="errorTableSubtitle">All rows with detected issues</div>
+                </div>
+                <div class="quality-filter-row" id="qualityFilterRow"></div>
+              </div>
+              <div class="table-scroll" style="max-height:420px;">
+                <table class="data-table">
+                  <thead id="errorTableHead"></thead>
+                  <tbody id="errorTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-upload hidden" id="errorTableEmpty">
+                ✓ No issues detected — this dataset is clean.
+              </div>
+            </div>
+
+          </div><!-- /qualityContent -->
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Upload Page                                            -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-upload">
+          <div class="page-header">
+            <h1 class="page-title">Upload Data</h1>
+            <p class="page-subtitle">Import your customer transaction CSV</p>
+          </div>
+
+          <div class="upload-area" id="dropZone">
+            <div class="upload-icon">📂</div>
+            <div class="upload-title">Drop your CSV file here</div>
+            <div class="upload-subtitle">or click to browse</div>
+            <input type="file" id="fileInput" accept=".csv" class="file-input" />
+            <button class="btn-primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+            <div class="upload-hint">Supports CSV files with columns: CustomerID, Date, Amount, Product, etc.</div>
+          </div>
+
+          <div class="file-stats hidden" id="fileStats">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-label">File Name</div>
+                <div class="stat-value" id="statFileName">—</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Total Rows</div>
+                <div class="stat-value" id="statRows">—</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Columns</div>
+                <div class="stat-value" id="statCols">—</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">File Size</div>
+                <div class="stat-value" id="statSize">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card hidden" id="dataTableCard">
+            <div class="table-card-header">
+              <span class="chart-title">Preview (first 50 rows)</span>
+              <button class="btn-secondary btn-sm" onclick="App.loadMockData()">Load Sample Data</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="dataTable">
+                <thead id="dataTableHead"></thead>
+                <tbody id="dataTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="empty-upload" id="emptyUpload">
+            <p>No data loaded yet. Upload a CSV or <button class="btn-link" onclick="App.loadMockData()">load sample data</button>.</p>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Segmentation Page                                      -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-segmentation">
+          <div class="page-header">
+            <h1 class="page-title">Customer Segmentation</h1>
+            <p class="page-subtitle">Rule-based RFM customer grouping</p>
+          </div>
+
+          <div class="segment-grid">
+
+            <!-- VIP -->
+            <div class="segment-card vip">
+              <div class="segment-badge">VIP</div>
+              <div class="segment-icon">👑</div>
+              <div class="segment-name">VIP Customers</div>
+              <div class="segment-count" id="segVipCount">—</div>
+              <div class="segment-desc">High-value, frequent buyers with strong loyalty</div>
+              <div class="segment-metrics">
+                <div class="seg-metric"><span class="seg-metric-label">Avg Revenue</span><span class="seg-metric-val" id="segVipRevenue">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Frequency</span><span class="seg-metric-val" id="segVipFreq">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Revenue Share</span><span class="seg-metric-val" id="segVipRevPct">—</span></div>
+              </div>
+              <div class="segment-tag">RFM Avg ≥ 4.0</div>
+            </div>
+
+            <!-- Loyal -->
+            <div class="segment-card loyal">
+              <div class="segment-badge">Loyal</div>
+              <div class="segment-icon">⭐</div>
+              <div class="segment-name">Loyal Customers</div>
+              <div class="segment-count" id="segLoyalCount">—</div>
+              <div class="segment-desc">Consistent buyers with good engagement</div>
+              <div class="segment-metrics">
+                <div class="seg-metric"><span class="seg-metric-label">Avg Revenue</span><span class="seg-metric-val" id="segLoyalRevenue">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Frequency</span><span class="seg-metric-val" id="segLoyalFreq">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Revenue Share</span><span class="seg-metric-val" id="segLoyalRevPct">—</span></div>
+              </div>
+              <div class="segment-tag">RFM Avg ≥ 3.0</div>
+            </div>
+
+            <!-- Potential Loyalists -->
+            <div class="segment-card potential">
+              <div class="segment-badge">Potential</div>
+              <div class="segment-icon">🚀</div>
+              <div class="segment-name">Potential Loyalists</div>
+              <div class="segment-count" id="segPotentialCount">—</div>
+              <div class="segment-desc">Recent buyers with growth potential</div>
+              <div class="segment-metrics">
+                <div class="seg-metric"><span class="seg-metric-label">Avg Revenue</span><span class="seg-metric-val" id="segPotentialRevenue">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Frequency</span><span class="seg-metric-val" id="segPotentialFreq">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Revenue Share</span><span class="seg-metric-val" id="segPotentialRevPct">—</span></div>
+              </div>
+              <div class="segment-tag">Recent · R ≥ 3</div>
+            </div>
+
+            <!-- New -->
+            <div class="segment-card new">
+              <div class="segment-badge">New</div>
+              <div class="segment-icon">🌱</div>
+              <div class="segment-name">New Customers</div>
+              <div class="segment-count" id="segNewCount">—</div>
+              <div class="segment-desc">Recently acquired with low purchase history</div>
+              <div class="segment-metrics">
+                <div class="seg-metric"><span class="seg-metric-label">Avg Revenue</span><span class="seg-metric-val" id="segNewRevenue">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Frequency</span><span class="seg-metric-val" id="segNewFreq">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Revenue Share</span><span class="seg-metric-val" id="segNewRevPct">—</span></div>
+              </div>
+              <div class="segment-tag">R ≥ 4 · F ≤ 2</div>
+            </div>
+
+            <!-- At Risk -->
+            <div class="segment-card atrisk">
+              <div class="segment-badge">At-Risk</div>
+              <div class="segment-icon">⚠️</div>
+              <div class="segment-name">At Risk Customers</div>
+              <div class="segment-count" id="segRiskCount">—</div>
+              <div class="segment-desc">Previously active, showing disengagement</div>
+              <div class="segment-metrics">
+                <div class="seg-metric"><span class="seg-metric-label">Avg Revenue</span><span class="seg-metric-val" id="segRiskRevenue">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Frequency</span><span class="seg-metric-val" id="segRiskFreq">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Revenue Share</span><span class="seg-metric-val" id="segRiskRevPct">—</span></div>
+              </div>
+              <div class="segment-tag">R ≤ 2 · F ≥ 3</div>
+            </div>
+
+            <!-- Lost -->
+            <div class="segment-card lost">
+              <div class="segment-badge">Lost</div>
+              <div class="segment-icon">💔</div>
+              <div class="segment-name">Lost Customers</div>
+              <div class="segment-count" id="segLostCount">—</div>
+              <div class="segment-desc">Long-inactive, high churn probability</div>
+              <div class="segment-metrics">
+                <div class="seg-metric"><span class="seg-metric-label">Avg Revenue</span><span class="seg-metric-val" id="segLostRevenue">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Frequency</span><span class="seg-metric-val" id="segLostFreq">—</span></div>
+                <div class="seg-metric"><span class="seg-metric-label">Revenue Share</span><span class="seg-metric-val" id="segLostRevPct">—</span></div>
+              </div>
+              <div class="segment-tag">R = 1 · Low Activity</div>
+            </div>
+
+          </div>
+
+          <!-- Segment Size Chart -->
+          <div class="chart-card" style="margin-top:1.5rem;">
+            <div class="chart-card-header">
+              <div class="chart-title">Segment Size Distribution</div>
+            </div>
+            <div class="chart-container chart-sm" style="max-width:480px;margin:auto;">
+              <canvas id="segmentBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="ai-banner" style="cursor:pointer;" onclick="App.navigateTo('clustering')">
+            <span class="ai-badge" style="background:rgba(99,102,241,0.2);color:var(--accent);border-color:rgba(99,102,241,0.3)">New</span>
+            <strong>K-Means Clustering</strong> — automatic ML-based segment discovery is now available. <span style="color:var(--accent);font-weight:600;">Open →</span>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Analytics Page                                         -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-analytics">
+          <div class="page-header">
+            <h1 class="page-title">Analytics</h1>
+            <p class="page-subtitle">Deep-dive customer behaviour metrics</p>
+          </div>
+
+          <!-- RFM Summary Cards -->
+          <div class="rfm-section">
+            <div class="section-label">RFM Analysis</div>
+            <div class="rfm-grid">
+              <div class="rfm-card">
+                <div class="rfm-header rfm-r">R</div>
+                <div class="rfm-body">
+                  <div class="rfm-name">Recency</div>
+                  <div class="rfm-value" id="rfmRecencyAvg">—</div>
+                  <div class="rfm-sub">Avg days since last purchase</div>
+                </div>
+              </div>
+              <div class="rfm-card">
+                <div class="rfm-header rfm-f">F</div>
+                <div class="rfm-body">
+                  <div class="rfm-name">Frequency</div>
+                  <div class="rfm-value" id="rfmFrequencyAvg">—</div>
+                  <div class="rfm-sub">Avg orders per customer</div>
+                </div>
+              </div>
+              <div class="rfm-card">
+                <div class="rfm-header rfm-m">M</div>
+                <div class="rfm-body">
+                  <div class="rfm-name">Monetary</div>
+                  <div class="rfm-value" id="rfmMonetaryAvg">—</div>
+                  <div class="rfm-sub">Avg lifetime spend</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Existing Behaviour Charts -->
+          <div class="charts-grid">
+            <div class="chart-card wide">
+              <div class="chart-card-header">
+                <div class="chart-title">Customer Purchase Distribution</div>
+                <div class="chart-subtitle">Orders per customer bucket</div>
+              </div>
+              <div class="chart-container">
+                <canvas id="distributionChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card wide">
+              <div class="chart-card-header">
+                <div class="chart-title">Revenue Contribution by Segment</div>
+                <div class="chart-subtitle">Percentage of total revenue</div>
+              </div>
+              <div class="chart-container">
+                <canvas id="revenueContribChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- RFM Score Distribution Chart -->
+          <div class="charts-grid" style="margin-top:1.5rem;">
+            <div class="chart-card wide">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">RFM Score Distribution</div>
+                  <div class="chart-subtitle">Number of customers per combined RFM score tier (1–5)</div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="rfmDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Insights -->
+          <div class="insights-section">
+            <div class="section-label" style="margin-top:1.75rem;">Analytics Insights</div>
+            <div class="insights-grid" id="insightsGrid"></div>
+          </div>
+
+          <div class="ai-banner">
+            <span class="ai-badge">Coming Soon</span>
+            <strong>Churn Prediction</strong> and <strong>Customer Lifetime Value</strong> models will appear here once AI features are enabled.
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Reports Page                                           -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-reports">
+          <div class="page-header">
+            <h1 class="page-title">Reports</h1>
+            <p class="page-subtitle">Export and share intelligence</p>
+          </div>
+
+          <div class="ai-insights-card">
+            <div class="insights-header">
+              <span class="ai-badge ai-badge-active">AI Insights</span>
+              <span class="insights-powered">Powered by GPT-4</span>
+            </div>
+            <div class="insights-placeholder">
+              <div class="insights-icon">🤖</div>
+              <div class="insights-title">AI-Generated Business Insights</div>
+              <div class="insights-desc">
+                Connect your OpenAI API key to unlock automatic narrative summaries, trend explanations,
+                churn risk alerts, and revenue opportunity identification — all written in plain English.
+              </div>
+              <button class="btn-primary" disabled>Connect OpenAI API</button>
+            </div>
+          </div>
+
+          <div class="reports-list">
+            <div class="section-label">Available Reports</div>
+            <div class="report-row">
+              <div class="report-info">
+                <div class="report-icon">📋</div>
+                <div>
+                  <div class="report-name">Customer Summary Report</div>
+                  <div class="report-meta">KPIs · Segmentation · Revenue overview</div>
+                </div>
+              </div>
+              <button class="btn-secondary btn-sm" onclick="App.exportReport('summary')">Export CSV</button>
+            </div>
+            <div class="report-row">
+              <div class="report-info">
+                <div class="report-icon">📊</div>
+                <div>
+                  <div class="report-name">RFM Analysis Report</div>
+                  <div class="report-meta">Recency · Frequency · Monetary · Scores · Segment</div>
+                </div>
+              </div>
+              <button class="btn-secondary btn-sm" onclick="App.exportReport('rfm')">Export CSV</button>
+            </div>
+            <div class="report-row">
+              <div class="report-info">
+                <div class="report-icon">⚠️</div>
+                <div>
+                  <div class="report-name">Churn Risk Report</div>
+                  <div class="report-meta">At-risk customers · Predicted churn probability</div>
+                </div>
+              </div>
+              <button class="btn-secondary btn-sm" disabled>Coming Soon</button>
+            </div>
+            <div class="report-row">
+              <div class="report-info">
+                <div class="report-icon">💎</div>
+                <div>
+                  <div class="report-name">CLV Forecast Report</div>
+                  <div class="report-meta">Customer lifetime value predictions</div>
+                </div>
+              </div>
+              <button class="btn-secondary btn-sm" disabled>Coming Soon</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Customer Lifetime Value Page                           -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-clv">
+          <div class="page-header">
+            <h1 class="page-title">Customer Lifetime Value</h1>
+            <p class="page-subtitle">Rule-based CLV prediction &nbsp;·&nbsp; AOV × Purchase Rate × Lifespan</p>
+          </div>
+
+          <!-- Empty state -->
+          <div class="clv-empty" id="clvEmpty">
+            <div class="clv-empty-icon">◈</div>
+            <div class="clv-empty-title">No Data to Analyse</div>
+            <div class="clv-empty-desc">Upload a CSV file or load sample data to predict customer lifetime value across your base.</div>
+            <button class="btn-primary" onclick="App.loadMockData()">Load Sample Data</button>
+          </div>
+
+          <!-- CLV content -->
+          <div id="clvContent" class="hidden">
+
+            <!-- KPI Summary -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-purple">◈</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Average CLV</div>
+                  <div class="kpi-value" id="clvKpiAvg">—</div>
+                  <div class="kpi-delta" id="clvKpiAvgSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-yellow">🏆</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Highest CLV Customer</div>
+                  <div class="kpi-value clv-top-name" id="clvKpiTopName">—</div>
+                  <div class="kpi-delta positive" id="clvKpiTopVal"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-green">💰</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Total Predicted Value</div>
+                  <div class="kpi-value" id="clvKpiTotal">—</div>
+                  <div class="kpi-delta" id="clvKpiTotalSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-blue">👥</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">High-Value Customers</div>
+                  <div class="kpi-value" id="clvKpiHighCount">—</div>
+                  <div class="kpi-delta" id="clvKpiHighSub"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Model info strip -->
+            <div class="clv-model-strip">
+              <span class="clv-model-badge">Model v1</span>
+              <span class="clv-model-formula" id="clvModelFormula">Rule-Based &nbsp;·&nbsp; AOV × Frequency/Year × Lifespan</span>
+              <span class="clv-model-note">Future-ready for Linear Regression · Random Forest · XGBoost</span>
+            </div>
+
+            <!-- Customer Value Table -->
+            <div class="section-label" style="margin-top:1.75rem;">Customer Value Table</div>
+            <div class="table-card" style="margin-bottom:1.75rem;">
+              <div class="table-card-header">
+                <div>
+                  <div class="chart-title">All Customers — Ranked by Predicted CLV</div>
+                  <div class="chart-subtitle" id="clvTableSubtitle">Sorted by lifetime value descending</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <span class="clv-legend-dot" style="background:#22c55e"></span><span class="clv-legend-label">High</span>
+                  <span class="clv-legend-dot" style="background:#3b82f6"></span><span class="clv-legend-label">Medium</span>
+                  <span class="clv-legend-dot" style="background:#f97316"></span><span class="clv-legend-label">Low</span>
+                </div>
+              </div>
+              <div class="table-scroll" style="max-height:480px;">
+                <table class="data-table">
+                  <thead id="clvTableHead"></thead>
+                  <tbody id="clvTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="section-label">Visualizations</div>
+
+            <!-- Row 1: Distribution full-width -->
+            <div class="chart-card" style="margin-bottom:16px;">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">CLV Distribution</div>
+                  <div class="chart-subtitle">Number of customers per CLV value range</div>
+                </div>
+              </div>
+              <div class="chart-container" style="height:260px;">
+                <canvas id="clvDistChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Row 2: Segment + Cluster side by side -->
+            <div class="charts-grid" style="grid-template-columns:1fr 1fr;margin-bottom:1.75rem;">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">CLV by Customer Segment</div>
+                    <div class="chart-subtitle">Average predicted CLV per RFM segment</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="clvBySegChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">CLV by K-Means Cluster</div>
+                    <div class="chart-subtitle">Average predicted CLV per ML cluster</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="clvByClusterChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Insights -->
+            <div class="section-label">Business Insights</div>
+            <div class="clv-insights-list" id="clvInsightsList"></div>
+
+          </div><!-- /clvContent -->
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Customer Churn Prediction Page                         -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-churn">
+          <div class="page-header">
+            <h1 class="page-title">Customer Churn Prediction</h1>
+            <p class="page-subtitle">Rule-based &amp; ML-powered churn risk scoring &nbsp;·&nbsp; Recency · Frequency · Spend · Random Forest</p>
+          </div>
+
+          <!-- ML / Rule-based source selector (rendered by JS) -->
+          <div class="churn-source-bar hidden" id="churnSourceBar"></div>
+
+          <!-- Empty state -->
+          <div class="churn-empty" id="churnEmpty">
+            <div class="churn-empty-icon">⚡</div>
+            <div class="churn-empty-title">No Data to Analyse</div>
+            <div class="churn-empty-desc">Upload a CSV file or load sample data to run churn risk prediction across your customer base.</div>
+            <button class="btn-primary" onclick="App.loadMockData()">Load Sample Data</button>
+          </div>
+
+          <!-- Churn content -->
+          <div id="churnContent" class="hidden">
+
+            <!-- Risk score band legend -->
+            <div class="churn-band-strip">
+              <span class="churn-band-label">Score bands:</span>
+              <span class="churn-band-chip" style="background:rgba(34,197,94,0.15);color:#22c55e">0–25 Low Risk</span>
+              <span class="churn-band-chip" style="background:rgba(234,179,8,0.15);color:#eab308">26–50 Medium Risk</span>
+              <span class="churn-band-chip" style="background:rgba(249,115,22,0.15);color:#f97316">51–75 High Risk</span>
+              <span class="churn-band-chip" style="background:rgba(239,68,68,0.15);color:#ef4444">76–100 Critical Risk</span>
+            </div>
+
+            <!-- KPI Strip -->
+            <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);">
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-blue">👥</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Total Customers</div>
+                  <div class="kpi-value" id="chKpiTotal">—</div>
+                  <div class="kpi-delta" id="chKpiTotalSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon" style="background:rgba(234,179,8,0.15)">⚠️</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Customers At Risk</div>
+                  <div class="kpi-value" id="chKpiAtRisk">—</div>
+                  <div class="kpi-delta" id="chKpiAtRiskSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon" style="background:rgba(249,115,22,0.15)">🔴</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">High Risk</div>
+                  <div class="kpi-value" id="chKpiHighRisk">—</div>
+                  <div class="kpi-delta" id="chKpiHighRiskSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon" style="background:rgba(239,68,68,0.15)">🚨</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Critical Risk</div>
+                  <div class="kpi-value" id="chKpiCritical">—</div>
+                  <div class="kpi-delta" id="chKpiCriticalSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-orange">💸</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Revenue at Risk</div>
+                  <div class="kpi-value" id="chKpiRevAtRisk">—</div>
+                  <div class="kpi-delta" id="chKpiRevAtRiskSub"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Risk Table -->
+            <div class="section-label" style="margin-top:1.75rem;">Customer Risk Table</div>
+            <div class="table-card" style="margin-bottom:1.75rem;">
+              <div class="table-card-header">
+                <div>
+                  <div class="chart-title">All Customers — Ranked by Churn Risk Score</div>
+                  <div class="chart-subtitle" id="churnTableSubtitle">Sorted by churn score descending</div>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="churn-risk-pill" style="background:rgba(34,197,94,0.15);color:#22c55e">✅ Loyal</span>
+                  <span class="churn-risk-pill" style="background:rgba(59,130,246,0.15);color:#3b82f6">🔵 Stable</span>
+                  <span class="churn-risk-pill" style="background:rgba(234,179,8,0.15);color:#eab308">⚠️ At Risk</span>
+                  <span class="churn-risk-pill" style="background:rgba(249,115,22,0.15);color:#f97316">🔴 High Risk</span>
+                  <span class="churn-risk-pill" style="background:rgba(239,68,68,0.15);color:#ef4444">🚨 Critical</span>
+                </div>
+              </div>
+              <div class="table-scroll" style="max-height:480px;">
+                <table class="data-table">
+                  <thead id="churnTableHead"></thead>
+                  <tbody id="churnTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="section-label">Visualizations</div>
+            <div class="charts-grid" style="grid-template-columns:1fr 1fr;margin-bottom:16px;">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">Churn Risk Distribution</div>
+                    <div class="chart-subtitle">Customers per risk category</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="churnDistChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">Revenue at Risk by Category</div>
+                    <div class="chart-subtitle">Predicted CLV threatened per risk tier</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="churnRevenueChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="charts-grid" style="grid-template-columns:1fr 1fr;margin-bottom:1.75rem;">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">Churn Risk by K-Means Cluster</div>
+                    <div class="chart-subtitle">Average churn score per cluster</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="churnByClusterChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">Churn Risk by CLV Segment</div>
+                    <div class="chart-subtitle">Average churn score by customer value tier</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="churnByCLVChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Insights -->
+            <div class="section-label">Business Insights</div>
+            <div class="churn-insights-list" id="churnInsightsList"></div>
+
+            <!-- Retention Recommendations -->
+            <div class="section-label" style="margin-top:1.75rem;">Retention Recommendations</div>
+            <div class="retention-playbook" id="retentionPlaybook"></div>
+
+          </div><!-- /churnContent -->
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- K-Means Customer Clustering Page                       -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-clustering">
+          <div class="page-header">
+            <h1 class="page-title">K-Means Customer Clustering</h1>
+            <p class="page-subtitle">Machine-learning segmentation using RFM features &nbsp;·&nbsp; K = 4 clusters</p>
+          </div>
+
+          <!-- Empty state -->
+          <div class="cluster-empty" id="clusterEmpty">
+            <div class="cluster-empty-icon">⬡</div>
+            <div class="cluster-empty-title">No Data to Cluster</div>
+            <div class="cluster-empty-desc">Upload a CSV file or load sample data to run K-Means clustering on your customer base.</div>
+            <button class="btn-primary" onclick="App.loadMockData()">Load Sample Data</button>
+          </div>
+
+          <!-- Clustering content -->
+          <div id="clusterContent" class="hidden">
+
+            <!-- Summary KPIs -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-purple">⬡</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Total Clusters</div>
+                  <div class="kpi-value" id="ckpiClusters">4</div>
+                  <div class="kpi-delta positive">K-Means · K = 4</div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-blue">👥</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Customers per Cluster</div>
+                  <div class="kpi-value" id="ckpiAvgSize">—</div>
+                  <div class="kpi-delta" id="ckpiSizeRange"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-green">💰</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Avg Revenue per Cluster</div>
+                  <div class="kpi-value" id="ckpiAvgRevenue">—</div>
+                  <div class="kpi-delta" id="ckpiRevenueDelta"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-orange">⚡</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Avg Frequency per Cluster</div>
+                  <div class="kpi-value" id="ckpiAvgFreq">—</div>
+                  <div class="kpi-delta" id="ckpiFreqDelta"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cluster Profile Cards -->
+            <div class="section-label" style="margin-top:1.75rem;">Cluster Profiles</div>
+            <div class="cluster-profile-grid" id="clusterProfileGrid"></div>
+
+            <!-- Charts -->
+            <div class="section-label" style="margin-top:1.75rem;">Visualizations</div>
+
+            <!-- Scatter Plot (full width) -->
+            <div class="chart-card" style="margin-bottom:16px;">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">Scatter Plot — Frequency vs Revenue</div>
+                  <div class="chart-subtitle">Each point is a customer; color = cluster assignment</div>
+                </div>
+              </div>
+              <div class="chart-container" style="height:320px;">
+                <canvas id="clusterScatterChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Distribution + Revenue side by side -->
+            <div class="charts-grid" style="grid-template-columns:1fr 1fr;margin-bottom:1.5rem;">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">Cluster Distribution</div>
+                    <div class="chart-subtitle">Customers per cluster</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="clusterDistChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="chart-title">Revenue by Cluster</div>
+                    <div class="chart-subtitle">Average customer revenue per cluster</div>
+                  </div>
+                </div>
+                <div class="chart-container chart-sm">
+                  <canvas id="clusterRevenueChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Insights -->
+            <div class="section-label">Business Insights</div>
+            <div class="cluster-insights-list" id="clusterInsightsList"></div>
+
+          </div><!-- /clusterContent -->
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Marketing Recommendation Engine Page                    -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <section class="page hidden" id="page-marketing">
+          <div class="page-header">
+            <h1 class="page-title">Marketing Recommendation Engine</h1>
+            <p class="page-subtitle">Rule-based recommendations · Segment + CLV + Churn Risk · AI-ready architecture</p>
+          </div>
+
+          <!-- Empty state -->
+          <div class="mkt-empty" id="mktEmpty">
+            <div class="mkt-empty-icon">◎</div>
+            <div class="mkt-empty-title">No Data to Analyse</div>
+            <div class="mkt-empty-desc">Upload a CSV file or load sample data to generate personalised marketing recommendations.</div>
+            <button class="btn-primary" onclick="App.loadMockData()">Load Sample Data</button>
+          </div>
+
+          <!-- Marketing content -->
+          <div id="mktContent" class="hidden">
+
+            <!-- KPI Summary -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-purple">◎</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Total Recommendations</div>
+                  <div class="kpi-value" id="mktKpiTotal">—</div>
+                  <div class="kpi-delta" id="mktKpiTotalSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-red">🛡️</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Needing Retention</div>
+                  <div class="kpi-value" id="mktKpiRetention">—</div>
+                  <div class="kpi-delta" id="mktKpiRetentionSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-purple">📈</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Upsell Opportunities</div>
+                  <div class="kpi-value" id="mktKpiUpsell">—</div>
+                  <div class="kpi-delta" id="mktKpiUpsellSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-yellow">👑</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">VIP Customers</div>
+                  <div class="kpi-value" id="mktKpiVip">—</div>
+                  <div class="kpi-delta" id="mktKpiVipSub"></div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-green">💰</div>
+                <div class="kpi-body">
+                  <div class="kpi-label">Revenue Opportunity</div>
+                  <div class="kpi-value" id="mktKpiRevOpp">—</div>
+                  <div class="kpi-delta" id="mktKpiRevOppSub"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter bar -->
+            <div class="section-label" style="margin-top:1.75rem;">Priority Filter</div>
+            <div class="quality-filter-row" id="mktFilterRow"></div>
+
+            <!-- Recommendation Table -->
+            <div class="section-label" style="margin-top:1.5rem;">
+              Customer Recommendations
+              <span class="table-subtitle" id="mktTableSubtitle"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead id="mktTableHead"></thead>
+                <tbody id="mktTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="section-label" style="margin-top:1.75rem;">Analytics</div>
+            <div class="charts-row">
+              <div class="chart-card">
+                <div class="chart-title">Recommendations by Type</div>
+                <div class="chart-wrap"><canvas id="mktTypeChart"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-title">Priority Distribution</div>
+                <div class="chart-wrap"><canvas id="mktPriorityChart"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-title">Revenue Opportunity by Type</div>
+                <div class="chart-wrap"><canvas id="mktRevOppChart"></canvas></div>
+              </div>
+            </div>
+
+            <!-- Business Insights -->
+            <div class="section-label" style="margin-top:1.75rem;">Business Insights</div>
+            <div class="mkt-insights-list" id="mktInsightsList"></div>
+
+            <!-- AI Readiness Strip -->
+            <div class="mkt-ai-strip">
+              <div class="mkt-ai-icon">🤖</div>
+              <div class="mkt-ai-body">
+                <div class="mkt-ai-title">AI-Ready Architecture</div>
+                <div class="mkt-ai-desc">This engine exposes a <code>generatePrompt(customer, rec)</code> function that builds a structured LLM context object for each recommendation. Connect any LLM API (Anthropic Claude, OpenAI GPT) to generate personalised marketing messages — the recommendation logic stays unchanged.</div>
+              </div>
+              <span class="mkt-ai-badge">LLM-Ready</span>
+            </div>
+
+          </div><!-- /mktContent -->
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="validation.js?v=1"></script>
+  <script src="cleaning.js?v=1"></script>
+  <script src="dataQuality.js?v=1"></script>
+  <script src="rfm.js?v=2"></script>
+  <script src="segmentation.js?v=2"></script>
+  <script src="analytics.js?v=2"></script>
+  <script src="kmeans.js?v=1"></script>
+  <script src="clustering.js?v=1"></script>
+  <script src="clusterInsights.js?v=1"></script>
+  <script src="clv.js?v=1"></script>
+  <script src="churnScoring.js?v=1"></script>
+  <script src="churnEngine.js?v=3"></script>
+  <script src="retentionStrategy.js?v=1"></script>
+  <script src="churnInsights.js?v=1"></script>
+  <script src="churnMLBridge.js?v=3"></script>
+  <script src="marketingEngine.js?v=1"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
